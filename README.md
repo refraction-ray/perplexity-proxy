@@ -6,7 +6,7 @@
 
 [![Benchmarks](https://img.shields.io/badge/benchmarks-6-2a78d6)](#-六个基准)
 [![Questions](https://img.shields.io/badge/questions-1%2C698-2a78d6)](#-测法)
-[![Models](https://img.shields.io/badge/models-8%20国产%20%2B%201%20校准-52514e)](#-结果)
+[![Models](https://img.shields.io/badge/models-11%20国产%20%2B%201%20校准-52514e)](#-结果)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)](requirements.txt)
 [![API](https://img.shields.io/badge/API-OpenAI--compatible-black)](#-快速开始)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -28,7 +28,7 @@ Jason Wei 在 Mercor 的博客 [[1]](https://www.mercor.com/blog/a-simple-proxy-
 
 在 OpenAI 公布过 loss 的九个模型上，这个平均分和 log-perplexity 的 Spearman 相关是 **−0.98**。
 
-我们用同一把尺子测了 8 个国产大模型，并复测了 Mercor 图上的 Claude Opus 5.5 做校准。本仓库公开：
+我们用同一把尺子测了 11 个国产大模型，并复测了 Mercor 图上的 Claude Opus 5.5 做校准。本仓库公开：
 
 | | 内容 |
 |---|---|
@@ -48,20 +48,26 @@ Jason Wei 在 Mercor 的博客 [[1]](https://www.mercor.com/blog/a-simple-proxy-
 | Kimi-K3 ¹ | 87.0 | 86.9 | 48.0 | 69.0 | 48.7 | 66.7 | **72.7** | **67.7** | 2.8T / 104B | 100.15 |
 | Qwen4-Max | 84.7 | 71.7 | 55.7 | 65.7 | 41.7 | 62.7 | **69.4** | **63.7** | 2.4T / 71B | 7.52 |
 | Kimi-K3.1-Pro | 83.7 | 64.6 | 44.7 | 65.7 | 38.7 | 66.0 | **64.7** | **60.6** | 2.8T / 104B | 15.81 |
+| GLM-5.4 ³ | 83.7 | 73.2 | 46.0 | 55.3 | 35.0 | 50.7 | **64.6** | **57.3** | 750B / 未公开 | 10.00 |
 | GLM-5.3-Flash | 81.7 | 66.2 | 36.7 | 63.0 | 33.3 | 43.3 | **61.9** | **54.0** | 320B / 18B | 1.19 |
-| GLM-5.3 ² | 78.0 | 71.2 | 37.0 | — | 32.7 | 41.0 | **62.1** ³ | **52.0** ⁵ | 744B / 40B | 11.72 |
+| GLM-5.3 ² | 78.0 | 71.2 | 37.0 | — | 32.7 | 41.0 | **62.1** ⁵ | **52.0** ⁶ | 744B / 40B | 11.72 |
 | Hy4 | 78.3 | 61.1 | 38.7 | 54.7 | 27.3 | 48.0 | **58.2** | **51.4** | 770B / 49B | 4.91 |
-| DeepSeek-V4.1-Flash | 82.3 | 65.2 | 32.3 | 45.7 | 34.0 | 35.3 | **56.4** | **49.1** | 552B / 16B | 7.88 |
+| DeepSeek-V4.1-Flash-1017 ⁴ | 82.3 | 65.2 | 32.3 | 45.7 | 34.0 | 35.3 | **56.4** | **49.1** | 552B / 16B | 7.88 |
+| DeepSeek-V4.1-Flash-1214 ⁴ | 78.3 | 55.1 | 32.0 | 50.0 | 28.3 | 36.0 | **53.8** | **46.6** | 552B / 16B | 1.61 |
+| Hy4.1-Flash | 71.3 | 51.5 | 29.3 | 46.0 | 25.0 | 30.7 | **49.5** | **42.3** | 220B / 12B | 0.40 |
 | Hy4-Flash | 67.7 | 51.5 | 30.0 | 41.7 | 26.3 | 27.7 | **47.7** | **40.8** | 220B / 12B | 0.33 |
 
 <sub>¹ Kimi-K3 关闭思考时只允许温度 0.6；看图题必须开思考才能读图，MedX-MM 用 `reasoning_effort=low`。它关掉思考后仍常在字母后附长段解释，分数和其他模型不完全同一口径。<br>
 ² GLM-5.3 无法关闭思考，用最低的 `reasoning_effort=low`；不支持图片输入。<br>
-³ 三项平均（不含看图题）。⁵ 五项平均（不含看图题）。<br>
-费用按各家官方标价计算；Opus 按 $4 / $20 每百万 token、汇率 7.2 换算。</sub>
+³ GLM-5.4 同样无法关闭思考，用最低的 `reasoning_effort=low`；原生支持图片输入。MedX-MM 有 4 题被接口内容审核拦截，按错误计入。<br>
+⁴ DeepSeek 两个版本关闭思考后 reasoning token 均为 0。1017 在难题上会把长推理写进正文（GPQA 平均 263 token/题、BrowseComp 2618 token/题），分数含可见思考；1214 更接近直接作答（GPQA 1、BrowseComp 195 token/题），所以两者不宜直接当作同一口径比较。<br>
+⁵ 三项平均（不含看图题）。⁶ 五项平均（不含看图题）。<br>
+费用按各家官方标价计算；Opus 按 $4 / $20 每百万 token、汇率 7.2 换算。<br>
+另探测过 MiniMax-M4：始终思考且接口无法关闭思考，未纳入评测。</sub>
 
 ### 三个发现
 
-**1. 参数越多，底子越厚。** 八个国产模型的激活参数和四项公开平均的秩相关是 0.89，和 SimpleQA 是 0.97。总参数 2T 以上的三个模型正好是前三名。
+**1. 参数越多，底子越厚。** 在披露了激活参数的十个国产模型中，激活参数和四项公开平均的秩相关是 0.94，和 SimpleQA 是 0.98（GLM-5.4 未公开激活参数，未计入）。总参数 2T 以上的三个模型正好是前三名。
 
 <div align="center"><img src="assets/size_vs_score.png" width="760" alt="激活参数与分数"></div>
 

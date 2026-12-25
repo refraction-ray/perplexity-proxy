@@ -38,6 +38,18 @@
     },
     "note": "Thinking off requires temperature 0.6. Images are only read with thinking on, so MedXpertQA-MM uses reasoning_effort=low."
   },
+  "GLM-5.4": {
+    "top_level": {
+      "reasoning_effort": "low"
+    },
+    "vision": true,
+    "max_tokens": 8192,
+    "price_cny_per_mtok": {
+      "input": 8.0,
+      "output": 28.0
+    },
+    "note": "Thinking cannot be disabled; reasoning_effort=low is the lowest setting. Native image input."
+  },
   "GLM-5.3": {
     "top_level": {
       "reasoning_effort": "low"
@@ -62,6 +74,18 @@
       "output": 8.0
     }
   },
+  "DeepSeek-V4.1-Flash-1214": {
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "vision": true,
+    "price_cny_per_mtok": {
+      "input": 2.0,
+      "output": 8.0
+    }
+  },
   "Hy4": {
     "extra_body": {
       "thinking": {
@@ -75,6 +99,18 @@
     }
   },
   "Hy4-Flash": {
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "vision": true,
+    "price_cny_per_mtok": {
+      "input": 0.5,
+      "output": 2.0
+    }
+  },
+  "Hy4.1-Flash": {
     "extra_body": {
       "thinking": {
         "type": "disabled"
