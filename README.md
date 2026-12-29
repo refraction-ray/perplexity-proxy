@@ -6,7 +6,7 @@
 
 [![Benchmarks](https://img.shields.io/badge/benchmarks-6-2a78d6)](#-六个基准)
 [![Questions](https://img.shields.io/badge/questions-1%2C698-2a78d6)](#-测法)
-[![Models](https://img.shields.io/badge/models-11%20国产%20%2B%201%20校准-52514e)](#-结果)
+[![Models](https://img.shields.io/badge/models-12%20国产%20%2B%201%20校准-52514e)](#-结果)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)](requirements.txt)
 [![API](https://img.shields.io/badge/API-OpenAI--compatible-black)](#-快速开始)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -28,7 +28,7 @@ Jason Wei 在 Mercor 的博客 [[1]](https://www.mercor.com/blog/a-simple-proxy-
 
 在 OpenAI 公布过 loss 的九个模型上，这个平均分和 log-perplexity 的 Spearman 相关是 **−0.98**。
 
-我们用同一把尺子测了 11 个国产大模型，并复测了 Mercor 图上的 Claude Opus 5.5 做校准。本仓库公开：
+我们用同一把尺子测了 12 个国产大模型，并复测了 Mercor 图上的 Claude Opus 5.5 做校准。本仓库公开：
 
 | | 内容 |
 |---|---|
@@ -49,6 +49,7 @@ Jason Wei 在 Mercor 的博客 [[1]](https://www.mercor.com/blog/a-simple-proxy-
 | Qwen4-Max | 84.7 | 71.7 | 55.7 | 65.7 | 41.7 | 62.7 | **69.4** | **63.7** | 2.4T / 71B | 7.52 |
 | Kimi-K3.1-Pro | 83.7 | 64.6 | 44.7 | 65.7 | 38.7 | 66.0 | **64.7** | **60.6** | 2.8T / 104B | 15.81 |
 | GLM-5.4 ³ | 83.7 | 73.2 | 46.0 | 55.3 | 35.0 | 50.7 | **64.6** | **57.3** | 750B / 未公开 | 10.00 |
+| Kimi-K3.2-Flash ⁷ | 83.3 | 65.7 | 43.3 | 58.3 | 38.3 | 43.3 | **62.7** | **55.4** | 未公开 | 2.82 |
 | GLM-5.3-Flash | 81.7 | 66.2 | 36.7 | 63.0 | 33.3 | 43.3 | **61.9** | **54.0** | 320B / 18B | 1.19 |
 | GLM-5.3 ² | 78.0 | 71.2 | 37.0 | — | 32.7 | 41.0 | **62.1** ⁵ | **52.0** ⁶ | 744B / 40B | 11.72 |
 | Hy4 | 78.3 | 61.1 | 38.7 | 54.7 | 27.3 | 48.0 | **58.2** | **51.4** | 770B / 49B | 4.91 |
@@ -62,12 +63,13 @@ Jason Wei 在 Mercor 的博客 [[1]](https://www.mercor.com/blog/a-simple-proxy-
 ³ GLM-5.4 同样无法关闭思考，用最低的 `reasoning_effort=low`；原生支持图片输入。MedX-MM 有 4 题被接口内容审核拦截，按错误计入。<br>
 ⁴ DeepSeek 两个版本关闭思考后 reasoning token 均为 0。1017 在难题上会把长推理写进正文（GPQA 平均 263 token/题、BrowseComp 2618 token/题），分数含可见思考；1214 更接近直接作答（GPQA 1、BrowseComp 195 token/题），所以两者不宜直接当作同一口径比较。<br>
 ⁵ 三项平均（不含看图题）。⁶ 五项平均（不含看图题）。<br>
+⁷ Kimi-K3.2-Flash 无法关闭思考，用最低的 `reasoning_effort=low`；原生支持图片输入。低思考下仍会输出推理（BrowseComp 平均 385 token/题，3 题被截断），分数含可见思考。<br>
 费用按各家官方标价计算；Opus 按 $4 / $20 每百万 token、汇率 7.2 换算。<br>
 另探测过 MiniMax-M4：始终思考且接口无法关闭思考，未纳入评测。</sub>
 
 ### 三个发现
 
-**1. 参数越多，底子越厚。** 在披露了激活参数的十个国产模型中，激活参数和四项公开平均的秩相关是 0.94，和 SimpleQA 是 0.98（GLM-5.4 未公开激活参数，未计入）。总参数 2T 以上的三个模型正好是前三名。
+**1. 参数越多，底子越厚。** 在披露了激活参数的十个国产模型中，激活参数和四项公开平均的秩相关是 0.94，和 SimpleQA 是 0.98（GLM-5.4 和 Kimi-K3.2-Flash 未公开激活参数，未计入）。总参数 2T 以上的三个已公开模型正好是前三名。
 
 <div align="center"><img src="assets/size_vs_score.png" width="760" alt="激活参数与分数"></div>
 

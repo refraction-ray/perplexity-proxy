@@ -12,6 +12,18 @@
       "output": 68.0
     }
   },
+  "Kimi-K3.2-Flash": {
+    "top_level": {
+      "reasoning_effort": "low"
+    },
+    "vision": true,
+    "max_tokens": 8192,
+    "price_cny_per_mtok": {
+      "input": 2.0,
+      "output": 8.0
+    },
+    "note": "Thinking cannot be disabled; reasoning_effort=low is the lowest setting (it still emits reasoning tokens). Native image input."
+  },
   "Kimi-K3": {
     "extra_body": {
       "thinking": {
